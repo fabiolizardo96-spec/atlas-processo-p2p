@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-p2p-teal: #0F3D4C;
+  --color-p2p-teal-hover: #0B2E3A;
+  --color-p2p-teal-soft: #E8F0F2;
+  --color-p2p-teal-line: #B8CDD4;
+  --color-p2p-terra: #C2593F;
+  --color-p2p-terra-hover: #A94B34;
+  --color-p2p-terra-ink: #973D26;
+  --color-p2p-terra-soft: #F9ECE8;
+  --color-p2p-terra-line: #E6BEB3;
+  --color-canvas: #F4F7F8;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #ECF1F3;
+  --color-hairline: #D7E0E4;
+  --color-ink: #14262E;
+  --color-ink-muted: #4A606A;
+  --color-ink-subtle: #647B86;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural blueprint grid for the interactive track canvas */
+.p2p-canvas-grid {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(#CBD6DC 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Smooth animated dash motion along the active connector path */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes flowDashReverse {
+  to {
+    stroke-dashoffset: 28;
+  }
+}
+
+@keyframes exceptionPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 8 6;
+  animation: flowDash 0.85s linear infinite;
+}
+
+.animate-exception-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: exceptionPulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flow-dash,
+  .animate-exception-ring {
+    animation: none;
+  }
+}
+
+/* Clean custom subtle scrollbars for tables on narrow viewports */
+.p2p-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.p2p-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.p2p-scroll::-webkit-scrollbar-thumb {
+  background: #C6D2D8;
+  border-radius: 999px;
+}

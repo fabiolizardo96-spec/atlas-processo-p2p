@@ -1,0 +1,6 @@
+{
+  "name": "Ciclo Procure-to-Pay Interativo",
+  "description": "Animação interativa do ciclo corporativo Procure-to-Pay em 8 etapas com progressão automática, seletor de perfil, regras de governança, SLAs e simulação de exceção.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
